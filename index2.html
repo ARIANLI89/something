@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3rd Page</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:rgb(240, 86, 112);
+      color:white;
+      font-family: monospace;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    #output {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 22px;
+      white-space: pre-wrap;
+    }
+
+    #myButton {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 22px;
+      display: none; /* hidden until text finishes */
+      cursor: pointer;
+      background-color:rgb(240, 86, 112);
+      border:none;
+      color:black;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+    }
+  
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="output"></div>
+    <button id="myButton">CONTINUE...</button>
+  </div>
+
+  <script>
+    const text = "All I'm Trying To Say Is I Don't Wanna Give Up So Early";
+    const output = document.getElementById("output");
+    const button = document.getElementById("myButton");
+    
+    let index = 0;
+
+    function typeWriter() {
+      if (index < text.length) {
+        output.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 80); // typing speed
+      } else {
+        button.style.display = "inline-block"; // show button
+      }
+    }
+
+    typeWriter();
+
+  button.addEventListener("click", () => {
+      window.location.href = "index3.html";
+  });
+  </script>
+</body>
+</html>
